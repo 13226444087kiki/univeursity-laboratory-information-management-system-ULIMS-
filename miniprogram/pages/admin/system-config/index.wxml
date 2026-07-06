@@ -1,0 +1,48 @@
+<view class="page-shell without-tabbar">
+  <view class="hero-card">
+    <text class="hero-title">系统配置</text>
+    <text class="hero-subtitle">维护平台基础参数、业务规则与性能安全指标。</text>
+  </view>
+
+  <view class="form-card">
+    <view class="form-item">
+      <text class="form-label">平台名称</text>
+      <input class="form-input" value="{{form.platformName}}" data-field="platformName" bindinput="handleInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">登录有效期（小时）</text>
+      <input class="form-input" type="number" value="{{form.loginExpiryHours}}" data-field="loginExpiryHours" bindinput="handleInput" />
+    </view>
+    <view class="form-item switch-item">
+      <text class="form-label">防重复提交</text>
+      <switch checked="{{form.preventDuplicateSubmit}}" data-field="preventDuplicateSubmit" bindchange="handleSwitch" color="#2a74d7" />
+    </view>
+    <view class="form-item switch-item">
+      <text class="form-label">预约冲突检测</text>
+      <switch checked="{{form.enableConflictCheck}}" data-field="enableConflictCheck" bindchange="handleSwitch" color="#2a74d7" />
+    </view>
+    <view class="form-item switch-item">
+      <text class="form-label">人数超限校验</text>
+      <switch checked="{{form.enableCapacityCheck}}" data-field="enableCapacityCheck" bindchange="handleSwitch" color="#2a74d7" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">并发在线目标</text>
+      <input class="form-input" type="number" value="{{form.concurrencyTarget}}" data-field="concurrencyTarget" bindinput="handleInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">页面加载目标（ms）</text>
+      <input class="form-input" type="number" value="{{form.pageLoadTargetMs}}" data-field="pageLoadTargetMs" bindinput="handleInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">接口响应目标（ms）</text>
+      <input class="form-input" type="number" value="{{form.apiResponseTargetMs}}" data-field="apiResponseTargetMs" bindinput="handleInput" />
+    </view>
+    <view class="notice-card auth-note">
+      <text class="card-title">全局规则说明</text>
+      <text class="card-subtitle">当前系统默认采用 RBAC 权限模型，支持学生 / 教师 / 管理员 / 超级管理员分级授权；接口统一启用 HTTPS、Token 校验、全表单防重复提交与数据权限隔离。</text>
+    </view>
+    <view class="btn-row">
+      <button class="btn-primary" loading="{{submitting}}" bindtap="submit">保存系统配置</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,100 @@
+<view class="page-shell">
+  <view class="hero-card">
+    <view class="profile-row">
+      <view class="profile-main">
+        <view class="avatar-badge">{{user.name.slice(0, 1)}}</view>
+        <view class="profile-copy">
+          <text class="hero-title">{{user.name}}</text>
+          <text class="hero-subtitle">{{roleLabel}} · {{user.department}} · 已生效预约 {{reservationCount}} 条</text>
+        </view>
+      </view>
+      <view class="message-pill" data-path="/pages/message/index" bindtap="goTo">
+        <text>消息</text>
+        <text class="message-count">{{unreadCount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">数据概览</text>
+    <text class="section-meta">今日核心数据</text>
+  </view>
+  <view class="grid-three">
+    <view wx:for="{{overviewCards}}" wx:key="label" class="stat-card summary-card">
+      <text class="summary-value">{{item.value}}</text>
+      <text class="summary-label">{{item.label}}</text>
+      <text class="summary-intro">{{item.intro}}</text>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">公告轮播</text>
+    <text class="section-meta">安全 / 通知 / 活动</text>
+  </view>
+  <swiper class="banner-swiper" autoplay circular interval="4200">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <view class="notice-card banner-card">
+        <text class="banner-title">{{item.title}}</text>
+        <text class="banner-subtitle">{{item.subtitle}}</text>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <view class="section-header">
+    <text class="section-title">快捷入口</text>
+    <text class="section-meta">高频操作直达</text>
+  </view>
+  <view class="grid-two">
+    <view wx:for="{{quickActions}}" wx:key="title" class="action-tile" data-path="{{item.path}}" bindtap="goTo">
+      <text class="action-title">{{item.title}}</text>
+      <text class="action-desc">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">角色待办</text>
+    <text class="section-meta">按身份聚合提醒</text>
+  </view>
+  <view class="grid-three">
+    <view wx:for="{{roleReminders}}" wx:key="title" class="stat-card summary-card">
+      <text class="summary-value">{{item.value}}</text>
+      <text class="summary-label">{{item.title}}</text>
+      <text class="summary-intro">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">今日动态</text>
+    <text class="section-meta">{{todayFeeds.length}} 条</text>
+  </view>
+  <block wx:if="{{todayFeeds.length}}">
+    <view wx:for="{{todayFeeds}}" wx:key="id" class="list-card">
+      <view class="card-title-row">
+        <view>
+          <text class="card-title">{{item.title}}</text>
+          <text class="card-subtitle">{{item.desc}}</text>
+        </view>
+        <text class="capsule">{{item.tag}}</text>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty-card">今天暂无课程或预约动态，可以从下方快捷功能继续操作。</view>
+
+  <view class="section-header">
+    <text class="section-title">实验室状态</text>
+    <text class="section-meta">点击查看详情</text>
+  </view>
+  <view wx:for="{{quickLabs}}" wx:key="id" class="list-card" data-id="{{item.id}}" bindtap="openLab">
+    <view class="card-title-row">
+      <view>
+        <text class="card-title">{{item.name}}</text>
+        <text class="card-subtitle">{{item.building}} {{item.roomNumber}}</text>
+      </view>
+      <text class="status-tag {{item.statusClass}}">{{item.statusText}}</text>
+    </view>
+    <view class="card-line">
+      <text>容纳 {{item.capacity}} 人</text>
+      <text>{{item.activeCount}} 条进行中安排</text>
+    </view>
+  </view>
+</view>

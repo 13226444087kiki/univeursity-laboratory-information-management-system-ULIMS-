@@ -1,0 +1,113 @@
+<view class="page-shell">
+  <view class="nav-header">
+    <view class="nav-back" bindtap="goBack">
+      <text class="back-icon">‹</text>
+    </view>
+    <text class="nav-title">黑名单管理</text>
+    <view class="nav-action">
+      <button class="add-btn" bindtap="openAddModal">添加</button>
+    </view>
+  </view>
+
+  <view class="search-bar">
+    <input
+      class="search-input"
+      placeholder="搜索用户姓名 / 学号工号"
+      value="{{searchKeyword}}"
+      bindinput="handleSearch"
+      bindconfirm="handleSearchConfirm"
+    />
+  </view>
+
+  <view class="list-container">
+    <view class="empty-state" wx:if="{{blacklist.length === 0 && !loading}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无黑名单用户</text>
+    </view>
+
+    <view class="list-item" wx:for="{{blacklist}}" wx:key="id">
+      <view class="item-header">
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-role">{{item.roleLabel}}</text>
+        </view>
+        <text class="item-tag">已拉黑</text>
+      </view>
+      <view class="item-body">
+        <view class="item-row">
+          <text class="item-label">账号</text>
+          <text class="item-value">{{item.username}}</text>
+        </view>
+        <view class="item-row">
+          <text class="item-label">学号/工号</text>
+          <text class="item-value">{{item.studentNo || item.teacherNo || '-'}}</text>
+        </view>
+        <view class="item-row">
+          <text class="item-label">拉黑原因</text>
+          <text class="item-value item-value-danger">{{item.blacklistReason || '-'}}</text>
+        </view>
+        <view class="item-row">
+          <text class="item-label">拉黑时间</text>
+          <text class="item-value">{{item.blacklistAt || '-'}}</text>
+        </view>
+      </view>
+      <view class="item-footer">
+        <button
+          class="btn-remove"
+          bindtap="handleRemoveFromBlacklist"
+          data-user-id="{{item.id}}"
+          loading="{{processing}}"
+        >
+          移出黑名单
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal-overlay" wx:if="{{showAddModal}}" bindtap="closeAddModal">
+    <view class="modal-content" catchtap="noop">
+      <view class="modal-header">
+        <text class="modal-title">添加黑名单</text>
+        <view class="modal-close" bindtap="closeAddModal">
+          <text class="close-icon">×</text>
+        </view>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label">选择用户</text>
+          <view class="user-list">
+            <view
+              class="user-item {{selectedUserId === item.id ? 'selected' : ''}}"
+              wx:for="{{allUsers}}"
+              wx:key="id"
+              bindtap="selectUser"
+              data-id="{{item.id}}"
+            >
+              <text class="user-name">{{item.name}}</text>
+              <text class="user-role">{{item.roleLabel}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="form-item">
+          <text class="form-label">拉黑原因</text>
+          <textarea
+            class="reason-input"
+            placeholder="请填写拉黑原因"
+            value="{{reason}}"
+            bindinput="handleReasonInput"
+          />
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="btn-cancel" bindtap="closeAddModal">取消</button>
+        <button
+          class="btn-confirm"
+          bindtap="handleAddToBlacklist"
+          loading="{{processing}}"
+        >
+          确认添加
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,79 @@
+<view class="page-shell without-tabbar">
+  <view class="hero-card">
+    <text class="hero-title">课程管理</text>
+  </view>
+
+  <view class="btn-row action-row">
+    <button class="btn-primary" bindtap="openCreate">创建课程</button>
+    <button class="btn-secondary" bindtap="openSchedule">课程排课</button>
+  </view>
+
+  <view class="grid-three">
+    <view wx:for="{{summary}}" wx:key="label" class="stat-card">
+      <text class="stat-value">{{item.value}}</text>
+      <text class="stat-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">课程档案</text>
+    <text class="section-meta">{{catalogs.length}}</text>
+  </view>
+
+  <block wx:if="{{catalogs.length}}">
+    <view wx:for="{{catalogs}}" wx:key="id" class="list-card">
+      <view class="card-title-row">
+        <view>
+          <text class="card-title">{{item.name}}</text>
+          <text class="card-subtitle">{{item.courseCode}} · {{item.teacherName}}</text>
+        </view>
+        <text class="capsule">{{item.scheduleCount}} 次排课</text>
+      </view>
+      <view class="card-line">
+        <text>{{item.department}}</text>
+        <text class="meta-text">{{item.major}}</text>
+      </view>
+      <view class="card-line">
+        <text>{{item.credits}} 学分</text>
+        <text class="meta-text">{{item.totalHours}} 课时</text>
+      </view>
+      <view class="card-line">
+        <text>最近排课</text>
+        <text class="meta-text">{{item.latestScheduleText}}</text>
+      </view>
+      <view class="btn-row">
+        <button class="btn-secondary" data-id="{{item.id}}" catchtap="openScheduleWithCatalog">去排课</button>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty-card">暂无课程档案</view>
+
+  <view class="section-header">
+    <text class="section-title">教学任务</text>
+    <text class="section-meta">{{schedules.length}}</text>
+  </view>
+
+  <block wx:if="{{schedules.length}}">
+    <view wx:for="{{schedules}}" wx:key="id" class="list-card">
+      <view class="card-title-row">
+        <view>
+          <text class="card-title">{{item.name}}</text>
+          <text class="card-subtitle">{{item.className}} · {{item.teacherName}}</text>
+        </view>
+        <text class="capsule">{{item.status === 'completed' ? '已结束' : item.status === 'ongoing' ? '进行中' : '待开始'}}</text>
+      </view>
+      <view class="card-line">
+        <text>{{item.scheduleText || (item.date + ' ' + item.timeSlot)}}</text>
+        <text class="meta-text">{{item.labName}}</text>
+      </view>
+      <view class="card-line">
+        <text>签到 {{item.signedCount}}</text>
+        <text class="meta-text">报告 {{item.reportCount}}</text>
+      </view>
+      <view class="btn-row">
+        <button class="btn-light" data-id="{{item.id}}" catchtap="openCourse">查看详情</button>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty-card">暂无排课任务</view>
+</view>

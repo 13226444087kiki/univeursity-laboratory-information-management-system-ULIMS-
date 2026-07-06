@@ -1,0 +1,69 @@
+<view class="page-shell without-tabbar">
+  <view class="nav-header">
+    <view class="nav-back" bindtap="goBack">
+      <text class="back-icon">‹</text>
+    </view>
+    <text class="nav-title">扫码借还</text>
+    <view class="nav-action"></view>
+  </view>
+
+  <view class="scan-content">
+    <view class="scan-card">
+      <view class="scan-box" bindtap="handleScanQrCode">
+        <view class="scan-icon-wrap">
+          <text class="scan-icon">📷</text>
+        </view>
+        <text class="scan-text">点击扫码</text>
+        <text class="scan-hint">扫描设备二维码完成借出或归还</text>
+      </view>
+    </view>
+
+    <view class="input-card">
+      <text class="input-label">或手动输入设备码</text>
+      <view class="input-row">
+        <input 
+          class="code-input" 
+          placeholder="请输入设备码" 
+          value="{{scanResult}}"
+          bindinput="handleInputCode"
+        />
+        <button class="submit-btn" bindtap="handleSubmitCode" loading="{{processing}}">确认</button>
+      </view>
+    </view>
+
+    <view class="info-card" wx:if="{{equipmentInfo}}">
+      <view class="info-header">
+        <text class="info-title">设备信息</text>
+        <text class="info-tag" wx:if="{{operationType === 'borrow'}}">待借出</text>
+        <text class="info-tag info-tag-return" wx:elif="{{operationType === 'return'}}">待归还</text>
+      </view>
+      <view class="info-content">
+        <view class="info-row">
+          <text class="info-label">设备名称</text>
+          <text class="info-value">{{equipmentInfo.name}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">设备编号</text>
+          <text class="info-value">{{equipmentInfo.no}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">设备型号</text>
+          <text class="info-value">{{equipmentInfo.model}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">存放位置</text>
+          <text class="info-value">{{equipmentInfo.location}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="history-card">
+      <text class="history-title">操作说明</text>
+      <view class="history-list">
+        <text class="history-item">• 借出：扫描设备二维码，确认后完成借出登记</text>
+        <text class="history-item">• 归还：扫描设备二维码，确认后完成归还登记</text>
+        <text class="history-item">• 超期设备会自动推送消息提醒</text>
+      </view>
+    </view>
+  </view>
+</view>

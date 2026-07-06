@@ -1,0 +1,21 @@
+.action-row {
+  margin-top: 24rpx;
+}
+
+.stat-card {
+  padding: 26rpx 22rpx;
+}
+
+.stat-value {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #17325f;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 10rpx;
+  color: #1f2a44;
+  font-size: 24rpx;
+}

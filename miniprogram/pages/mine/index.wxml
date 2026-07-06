@@ -1,0 +1,59 @@
+<view class="page-shell">
+  <view class="hero-card">
+    <view class="mine-profile">
+      <view class="avatar-badge">{{avatarText}}</view>
+      <view class="profile-copy">
+        <text class="hero-title">{{user.name}}</text>
+        <text class="hero-subtitle">{{roleLabel}} · {{user.studentNo || user.username}} · {{user.department}}</text>
+        <text class="profile-meta">手机号 {{user.phone || '-'}} · {{user.wechatBound ? '已绑定微信' : '未绑定微信'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">个人概览</text>
+    <text class="section-meta">实时统计</text>
+  </view>
+  <view class="grid-two">
+    <view wx:for="{{stats}}" wx:key="label" class="stat-card mine-stat-card">
+      <text class="mine-stat-value">{{item.value}}</text>
+      <text class="mine-stat-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">我的服务</text>
+    <text class="section-meta">业务入口</text>
+  </view>
+  <view class="grid-two">
+    <view wx:for="{{entries}}" wx:key="title" class="action-tile" data-path="{{item.path}}" bindtap="openPage">
+      <text class="action-title">{{item.title}}</text>
+      <text class="action-desc">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">系统设置</text>
+    <text class="section-meta">账号与安全</text>
+  </view>
+  <view wx:for="{{settingEntries}}" wx:key="key" class="list-card setting-card" data-key="{{item.key}}" bindtap="handleSetting">
+    <view class="card-title-row">
+      <view>
+        <text class="card-title">{{item.title}}</text>
+        <text class="card-subtitle">{{item.desc}}</text>
+      </view>
+      <text class="link-text">{{item.key === 'logout' ? '退出' : '查看'}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{canOpenAdminCenter}}">
+    <view class="section-header">
+      <text class="section-title">管理入口</text>
+      <text class="section-meta">教师 / 管理员可见</text>
+    </view>
+    <view class="action-tile admin-entry" data-path="/pages/admin/center/index" bindtap="openPage">
+      <text class="action-title">管理中心</text>
+      <text class="action-desc">进入审批、课程、实验室、设备、耗材与系统配置工作台</text>
+    </view>
+  </view>
+</view>

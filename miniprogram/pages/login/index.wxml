@@ -1,0 +1,71 @@
+<view class="page-shell without-tabbar login-page">
+  <view class="login-hero">
+    <view class="brand-badge">LAB</view>
+    <text class="login-title">实验室预约管理</text>
+  </view>
+
+  <block wx:if="{{currentStep === 1}}">
+    <view class="role-list">
+      <view
+        wx:for="{{roles}}"
+        wx:key="key"
+        class="role-card {{activeRole === item.key ? 'active' : ''}}"
+        data-role="{{item.key}}"
+        bindtap="handleRoleSelect"
+      >
+        <text class="role-title">{{item.label}}</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="selected-role-bar">
+      <text class="selected-role-title">{{activeRoleLabel}}</text>
+      <text class="link-text" bindtap="backToRoleStep">切换身份</text>
+    </view>
+
+    <view class="form-card login-form">
+      <view class="form-item">
+        <text class="form-label">账号</text>
+        <input
+          class="form-input"
+          value="{{form.username}}"
+          data-field="username"
+          bindinput="handleInput"
+          placeholder="请输入账号"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">密码</text>
+        <input
+          class="form-input"
+          password
+          value="{{form.password}}"
+          data-field="password"
+          bindinput="handleInput"
+          placeholder="请输入密码"
+        />
+      </view>
+
+      <view class="btn-row login-action-row">
+        <button class="btn-light" bindtap="goRegister">注册</button>
+        <button class="btn-primary" loading="{{loading}}" disabled="{{loading}}" bindtap="submitLogin">登录</button>
+      </view>
+    </view>
+
+    <view class="demo-card">
+      <view class="demo-header">
+        <text class="demo-title">{{demoAccount.title}}</text>
+        <text class="link-text" bindtap="useDemoAccount">一键填入</text>
+      </view>
+      <text class="demo-account">账号：{{demoAccount.username}}</text>
+      <text class="demo-account">密码：{{demoAccount.password}}</text>
+      <text class="demo-tip">{{demoAccount.tip}}</text>
+    </view>
+
+    <view class="wechat-card">
+      <button class="btn-wechat" loading="{{wechatLoading}}" disabled="{{wechatLoading}}" bindtap="handleWechatLogin">微信一键登录</button>
+    </view>
+  </block>
+</view>

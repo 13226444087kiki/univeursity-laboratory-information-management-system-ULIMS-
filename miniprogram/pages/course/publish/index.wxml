@@ -1,0 +1,34 @@
+<view class="page-shell without-tabbar">
+  <view class="hero-card">
+    <text class="hero-title">发布课程</text>
+  </view>
+
+  <view class="form-card">
+    <view class="form-item">
+      <text class="form-label">课程名称</text>
+      <input class="form-input" placeholder="例如：机器学习实践" data-field="name" bindinput="handleInput" value="{{form.name}}" />
+    </view>
+
+    <view class="grid-two compact-grid">
+      <view class="form-item">
+        <text class="form-label">课程属性</text>
+        <picker range="{{courseTypes}}" value="{{typeIndex}}" bindchange="handleTypeChange">
+          <view class="form-picker">{{form.courseType}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">学分</text>
+        <input class="form-input" type="digit" placeholder="2" data-field="credits" bindinput="handleInput" value="{{form.credits}}" />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">实验项目</text>
+      <textarea class="form-textarea" placeholder="每行一个实验项目" data-field="experimentProjectText" bindinput="handleInput" value="{{form.experimentProjectText}}" />
+    </view>
+
+    <view class="btn-row">
+      <button class="btn-primary" bindtap="submit" loading="{{submitting}}" disabled="{{submitting}}">发布课程</button>
+    </view>
+  </view>
+</view>

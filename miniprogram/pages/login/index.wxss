@@ -1,0 +1,181 @@
+.login-page {
+  background:
+    radial-gradient(circle at top right, rgba(70, 144, 255, 0.22), transparent 34%),
+    linear-gradient(180deg, #f2f7ff 0%, #f7f9fc 100%);
+}
+
+.login-hero {
+  padding: 24rpx 8rpx 12rpx;
+}
+
+.brand-badge {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #17408b 0%, #2a74d7 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34rpx;
+  font-weight: 700;
+  box-shadow: 0 18rpx 36rpx rgba(32, 88, 177, 0.24);
+}
+
+.login-title,
+.login-subtitle,
+.role-title,
+.role-intro,
+.selected-role-title,
+.helper-copy,
+.wechat-tip {
+  display: block;
+}
+
+.login-title {
+  margin-top: 28rpx;
+  font-size: 50rpx;
+  font-weight: 700;
+  color: #17325f;
+}
+
+.login-subtitle {
+  margin-top: 14rpx;
+  color: #5f7190;
+  line-height: 1.7;
+}
+
+.role-list {
+  display: grid;
+  gap: 18rpx;
+  margin-top: 24rpx;
+}
+
+.role-card {
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 16rpx 40rpx rgba(19, 62, 123, 0.08);
+}
+
+.role-card.active {
+  background: linear-gradient(135deg, #17408b 0%, #2a74d7 100%);
+}
+
+.role-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1e2d4d;
+}
+
+.role-intro {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #6d7d96;
+}
+
+.role-card.active .role-title,
+.role-card.active .role-intro {
+  color: #ffffff;
+}
+
+.selected-role-bar {
+  margin-top: 24rpx;
+  padding: 24rpx 28rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1rpx solid rgba(215, 226, 243, 0.84);
+}
+
+.selected-role-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1f2a44;
+}
+
+.login-form,
+.wechat-card,
+.demo-card {
+  margin-top: 24rpx;
+}
+
+.login-action-row {
+  margin-top: 28rpx;
+}
+
+.helper-copy {
+  margin-top: 18rpx;
+  font-size: 22rpx;
+  color: #6d7d96;
+  line-height: 1.7;
+}
+
+.wechat-card {
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 16rpx 40rpx rgba(19, 62, 123, 0.08);
+  border: 1rpx solid rgba(215, 226, 243, 0.72);
+}
+
+.demo-card {
+  padding: 24rpx 28rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 16rpx 40rpx rgba(19, 62, 123, 0.08);
+  border: 1rpx solid rgba(215, 226, 243, 0.72);
+}
+
+.demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.demo-title,
+.demo-account,
+.demo-tip {
+  display: block;
+}
+
+.demo-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1f2a44;
+}
+
+.demo-account {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #31507f;
+}
+
+.demo-tip {
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: #6d7d96;
+}
+
+.btn-wechat {
+  width: 100%;
+  height: 88rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #19b35e 0%, #27cf77 100%);
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 700;
+  box-shadow: 0 14rpx 28rpx rgba(33, 181, 97, 0.2);
+}
+
+.wechat-tip {
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: #6d7d96;
+  line-height: 1.7;
+}

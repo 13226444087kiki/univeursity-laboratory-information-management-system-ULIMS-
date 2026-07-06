@@ -1,0 +1,99 @@
+<view class="page-shell without-tabbar">
+  <view class="nav-header">
+    <view class="nav-back" bindtap="goBack">
+      <text class="back-icon">‹</text>
+    </view>
+    <text class="nav-title">签到/签退</text>
+    <view class="nav-action" bindtap="handleScanQrCode">
+      <text class="action-icon">📷</text>
+    </view>
+  </view>
+
+  <view class="scan-zone" wx:if="!detail">
+    <view class="scan-icon">🔍</view>
+    <text class="scan-title">扫描签到二维码</text>
+    <text class="scan-desc">请使用微信扫码功能扫描实验室签到二维码</text>
+    <button class="btn-primary scan-btn" bindtap="handleScanQrCode">点击扫码</button>
+    <text class="scan-hint">或输入签到码查询</text>
+    <input 
+      class="scan-input" 
+      placeholder="请输入签到码" 
+      value="{{scanResult}}"
+      bindconfirm="handleScanResult"
+    />
+  </view>
+
+  <view wx:else class="checkin-content">
+    <view class="hero-card">
+      <text class="hero-title">{{detail.labName}}</text>
+      <text class="hero-subtitle">{{detail.date}} {{detail.timeSlot}}</text>
+    </view>
+
+    <view class="section-card qr-panel">
+      <view class="qr-header">
+        <text class="section-title">签到凭证</text>
+        <text class="status-tag {{detail.checkInStatusClass}}">{{detail.checkInStatusText}}</text>
+      </view>
+      
+      <block wx:if="{{detail.checkInAvailable}}">
+        <view class="qr-grid">
+          <view wx:for="{{qrRows}}" wx:key="id" class="qr-row">
+            <view wx:for="{{item.cells}}" wx:key="id" class="qr-cell {{item.active ? 'active' : ''}}"></view>
+          </view>
+        </view>
+        <text class="qr-code-text">{{detail.checkInCode}}</text>
+      </block>
+      <view wx:else class="qr-placeholder">审批通过后自动生成签到二维码</view>
+
+      <view class="detail-info-list">
+        <view class="card-line">
+          <text>签到状态</text>
+          <text class="meta-text">{{detail.checkInStatusText}}</text>
+        </view>
+        <view class="card-line">
+          <text>有效时间</text>
+          <text class="meta-text">{{detail.checkInExpiresText}}</text>
+        </view>
+        <view class="card-line" wx:if="{{detail.checkedInAt}}">
+          <text>签到时间</text>
+          <text class="meta-text">{{detail.checkedInAt}}</text>
+        </view>
+        <view class="card-line" wx:if="{{detail.checkedOutAt}}">
+          <text>签退时间</text>
+          <text class="meta-text">{{detail.checkedOutAt}}</text>
+        </view>
+      </view>
+
+      <view class="btn-row">
+        <button class="btn-secondary" bindtap="handleCopyCode">复制签到码</button>
+        <button 
+          class="btn-primary" 
+          wx:if="{{detail.canCheckIn && !detail.checkedIn}}" 
+          loading="{{checkingIn}}" 
+          bindtap="handleCheckIn"
+        >
+          立即签到
+        </button>
+        <button 
+          class="btn-danger" 
+          wx:if="{{detail.checkedIn && !detail.checkedOut}}" 
+          loading="{{checkingOut}}" 
+          bindtap="handleCheckOut"
+        >
+          立即签退
+        </button>
+        <button class="btn-light" wx:if="{{detail.checkedOut}}" disabled>已完成签退</button>
+        <button class="btn-light" wx:if="{{!detail.canCheckIn && !detail.checkedIn}}" disabled>预约当天可签到</button>
+      </view>
+    </view>
+
+    <view class="section-card info-panel">
+      <view class="info-title">使用须知</view>
+      <view class="info-list">
+        <text class="info-item">• 请在预约时间到达后完成签到</text>
+        <text class="info-item">• 实验结束后请及时签退</text>
+        <text class="info-item">• 签退超时将影响下次预约权限</text>
+      </view>
+    </view>
+  </view>
+</view>

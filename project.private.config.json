@@ -1,0 +1,15 @@
+{
+  "miniprogramRoot": "miniprogram/",
+  "libVersion": "3.16.1",
+  "projectname": "lab-management-system-main",
+  "setting": {
+    "urlCheck": false,
+    "coverView": true,
+    "lazyloadPlaceholderEnable": false,
+    "skylineRenderEnable": false,
+    "preloadBackgroundData": false,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true,
+    "compileHotReLoad": true
+  }
+}

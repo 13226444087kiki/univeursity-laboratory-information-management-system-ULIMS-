@@ -1,0 +1,47 @@
+.mine-profile {
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+}
+
+.profile-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-meta {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  opacity: 0.84;
+}
+
+.mine-stat-card {
+  padding: 28rpx;
+}
+
+.mine-stat-value {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #17325f;
+}
+
+.mine-stat-label {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #6d7d96;
+}
+
+.setting-card + .setting-card {
+  margin-top: 18rpx;
+}
+
+.admin-entry {
+  margin-top: 8rpx;
+}
+
+.setting-card {
+  transition: all 0.2s ease;
+}

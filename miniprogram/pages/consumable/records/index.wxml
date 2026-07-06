@@ -1,0 +1,42 @@
+<view class="page-shell without-tabbar">
+  <view class="section-header">
+    <text class="section-title">我的耗材申请</text>
+    <text class="section-meta">查看申领进度与审批结果</text>
+  </view>
+
+  <view class="capsule-row">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="capsule {{activeTab === item.key ? 'active' : ''}}"
+      data-tab="{{item.key}}"
+      bindtap="changeTab"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <block wx:if="{{records.length}}">
+    <view wx:for="{{records}}" wx:key="id" class="list-card">
+      <view class="card-title-row">
+        <view>
+          <text class="card-title">{{item.consumableName}}</text>
+          <text class="card-subtitle">{{item.createdAt}}</text>
+        </view>
+        <text class="status-tag {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+      <view class="card-line">
+        <text>申请数量</text>
+        <text class="meta-text">{{item.quantity}}{{item.unit}}</text>
+      </view>
+      <view class="card-line">
+        <text>使用用途</text>
+        <text class="meta-text">{{item.purpose}}</text>
+      </view>
+      <view wx:if="{{item.remark}}" class="review-note">
+        审批意见：{{item.remark}}
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty-card">当前状态下暂无耗材申请记录。</view>
+</view>

@@ -1,0 +1,31 @@
+<view class="page-shell without-tabbar" wx:if="{{equipment}}">
+  <view class="hero-card">
+    <text class="hero-title">设备报废登记</text>
+    <text class="hero-subtitle">{{equipment.name}} · {{equipment.no}} · {{equipment.model}}</text>
+  </view>
+
+  <view class="form-card">
+    <view class="card-line">
+      <text>当前状态</text>
+      <text class="meta-text">{{equipment.statusText}}</text>
+    </view>
+    <view class="card-line">
+      <text>存放位置</text>
+      <text class="meta-text">{{equipment.location}}</text>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">报废原因</text>
+      <input class="form-input" value="{{scrapForm.reason}}" data-field="reason" bindinput="handleInput" placeholder="例如：无法维修 / 使用寿命到期" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">补充说明</text>
+      <textarea class="form-textarea" value="{{scrapForm.description}}" data-field="description" bindinput="handleInput" placeholder="可补充报废说明、责任归属或替换建议" />
+    </view>
+
+    <view class="btn-row">
+      <button class="btn-light" bindtap="goBack">返回</button>
+      <button class="btn-primary" loading="{{processing}}" bindtap="handleSubmit">确认报废</button>
+    </view>
+  </view>
+</view>

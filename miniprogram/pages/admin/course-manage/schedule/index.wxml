@@ -1,0 +1,94 @@
+<view class="page-shell without-tabbar">
+  <view class="hero-card">
+    <text class="hero-title">课程排课</text>
+  </view>
+
+  <view wx:if="{{catalogs.length}}" class="form-card">
+    <view class="step-head">
+      <text class="step-tag">01</text>
+      <text class="step-title">选择课程</text>
+    </view>
+    <view class="form-item">
+      <text class="form-label">课程档案</text>
+      <picker range="{{catalogs}}" range-key="name" value="{{catalogIndex}}" bindchange="handleCatalogChange">
+        <view class="form-picker">{{selectedCatalogText}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">授课班级</text>
+      <input class="form-input" value="{{form.className}}" data-field="className" bindinput="handleInput" placeholder="例如：计科 2024 级 1 班" />
+    </view>
+
+    <view class="step-head">
+      <text class="step-tag">02</text>
+      <text class="step-title">安排时间</text>
+    </view>
+    <view class="grid-two compact-grid">
+      <view class="form-item">
+        <text class="form-label">开始周</text>
+        <input class="form-input" type="number" value="{{form.weekStart}}" data-field="weekStart" bindinput="handleInput" placeholder="1" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">结束周</text>
+        <input class="form-input" type="number" value="{{form.weekEnd}}" data-field="weekEnd" bindinput="handleInput" placeholder="16" />
+      </view>
+    </view>
+
+    <view class="grid-two compact-grid">
+      <view class="form-item">
+        <text class="form-label">星期</text>
+        <picker range="{{weekdayOptions}}" value="{{weekdayIndex}}" bindchange="handleWeekdayChange">
+          <view class="form-picker">{{form.weekday || '请选择'}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">节次</text>
+        <picker range="{{timeSlots}}" value="{{timeSlotIndex}}" bindchange="handleTimeSlotChange">
+          <view class="form-picker">{{form.timeSlot || '请选择'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">学期起始日</text>
+      <picker mode="date" value="{{form.termStartDate}}" bindchange="handleTermStartChange">
+        <view class="form-picker">{{form.termStartDate}}</view>
+      </picker>
+    </view>
+
+    <view class="step-head">
+      <text class="step-tag">03</text>
+      <text class="step-title">绑定资源</text>
+    </view>
+    <view class="section-card preview-card">
+      <view class="card-line">
+        <text>首课日期</text>
+        <text class="meta-text">{{previewDate || '-'}}</text>
+      </view>
+      <view class="card-line">
+        <text>可用实验室</text>
+        <text class="meta-text">{{availableLabs.length}} 间</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">实验室</text>
+      <picker range="{{availableLabs}}" range-key="name" value="{{labIndex}}" bindchange="handleLabChange">
+        <view class="form-picker">{{selectedLabText}}</view>
+      </picker>
+    </view>
+
+    <view wx:if="{{availableLabs.length}}" class="capsule-row">
+      <text wx:for="{{availableLabs}}" wx:key="id" class="capsule">{{item.name}} · {{item.roomNumber}}</text>
+    </view>
+
+    <button class="btn-primary submit-button" bindtap="submit" loading="{{submitting}}" disabled="{{submitting}}">确认排课</button>
+  </view>
+  <view wx:else class="empty-card">
+    <text>暂无课程档案</text>
+    <view class="btn-row">
+      <button class="btn-primary" bindtap="openCreate">创建课程</button>
+    </view>
+  </view>
+</view>

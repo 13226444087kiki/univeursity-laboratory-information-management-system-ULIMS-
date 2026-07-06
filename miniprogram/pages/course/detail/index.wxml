@@ -1,0 +1,69 @@
+<view class="page-shell without-tabbar" wx:if="{{detail}}">
+  <view class="hero-card">
+    <text class="hero-title">{{detail.name}}</text>
+    <text class="hero-subtitle">{{detail.teacherName}} · {{detail.className}} · {{detail.date}} {{detail.timeSlot}}</text>
+  </view>
+
+  <view class="section-card">
+    <view class="card-line">
+      <text>上课地点</text>
+      <text class="meta-text">{{detail.labName}}</text>
+    </view>
+    <view class="card-line">
+      <text>课程状态</text>
+      <text class="meta-text">{{detail.statusText || (detail.status === 'upcoming' ? '待开始' : detail.status === 'ongoing' ? '进行中' : detail.status === 'pending' ? '审核中' : detail.status === 'rejected' ? '已驳回' : '已结束')}}</text>
+    </view>
+    <view class="card-line">
+      <text>实验要求</text>
+      <text class="meta-text">请按实验指导书完成签到、实验操作与报告提交。</text>
+    </view>
+    <view wx:if="{{detail.reviewRemark || detail.requestRemark}}" class="card-line">
+      <text>备注</text>
+      <text class="meta-text">{{detail.reviewRemark || detail.requestRemark}}</text>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">课程概览</text>
+    <text class="section-meta">实时统计</text>
+  </view>
+  <view class="grid-three">
+    <view class="stat-card">
+      <text class="stat-value">{{signedCount}}</text>
+      <text class="stat-label">已签到</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{signedOutCount}}</text>
+      <text class="stat-label">已签退</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{reportCount}}</text>
+      <text class="stat-label">已交报告</text>
+    </view>
+  </view>
+
+  <view wx:if="{{currentUser.role === 'student'}}" class="section-card detail-actions">
+    <view class="card-line">
+      <text>我的签到</text>
+      <text class="meta-text">{{signedOut ? '已签退' : signedIn ? '已签到' : '未签到'}}</text>
+    </view>
+    <view class="card-line">
+      <text>我的报告</text>
+      <text class="meta-text">{{reportSubmitted ? '已提交' : '待提交'}}</text>
+    </view>
+    <view class="btn-row">
+      <button wx:if="{{!signedIn}}" class="btn-secondary" bindtap="signIn">课程签到</button>
+      <button wx:elif="{{signedIn && !signedOut}}" class="btn-secondary" bindtap="signOut">课程签退</button>
+      <button wx:else class="btn-light" disabled>已完成签退</button>
+      <button class="btn-primary" bindtap="openReport">实验报告提交</button>
+    </view>
+  </view>
+
+  <view wx:if="{{(currentUser.role === 'teacher' || currentUser.role === 'admin' || currentUser.role === 'superAdmin') && canManageActions}}" class="btn-row">
+    <button class="btn-secondary" bindtap="openAttendance">签到管理</button>
+    <button class="btn-primary" bindtap="openGrades">成绩管理</button>
+  </view>
+  <view wx:elif="{{currentUser.role === 'teacher' || currentUser.role === 'admin' || currentUser.role === 'superAdmin'}}" class="btn-row">
+    <button class="btn-light" disabled>{{detail.statusText || '待处理'}}</button>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+.switch-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.switch-item .form-label {
+  margin-bottom: 0;
+}

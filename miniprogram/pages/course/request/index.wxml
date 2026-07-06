@@ -1,0 +1,70 @@
+<view class="page-shell without-tabbar">
+  <view class="hero-card">
+    <text class="hero-title">申请排课</text>
+  </view>
+
+  <view wx:if="{{catalogs.length}}" class="form-card">
+    <view class="step-head">
+      <text class="step-tag">01</text>
+      <text class="step-title">选课程</text>
+    </view>
+    <view class="form-item">
+      <text class="form-label">课程</text>
+      <picker range="{{catalogs}}" range-key="name" value="{{catalogIndex}}" bindchange="handleCatalogChange">
+        <view class="form-picker">{{selectedCatalogText}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">班级</text>
+      <checkbox-group bindchange="handleClassChange">
+        <view class="checkbox-panel">
+          <label wx:for="{{classOptions}}" wx:key="*this" class="checkbox-item">
+            <checkbox value="{{item}}" checked="{{selectedClasses.indexOf(item) > -1}}" color="#1c4fa1" />
+            <text>{{item}}</text>
+          </label>
+        </view>
+      </checkbox-group>
+    </view>
+
+    <view class="step-head">
+      <text class="step-tag">02</text>
+      <text class="step-title">提需求</text>
+    </view>
+    <view class="form-item">
+      <text class="form-label">日期</text>
+      <picker mode="date" value="{{form.date}}" bindchange="handleDateChange">
+        <view class="form-picker">{{form.date}}</view>
+      </picker>
+    </view>
+
+    <view class="grid-two compact-grid">
+      <view class="form-item">
+        <text class="form-label">时段</text>
+        <picker range="{{timeSlots}}" value="{{timeSlotIndex}}" bindchange="handleTimeSlotChange">
+          <view class="form-picker">{{form.timeSlot}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">实验室</text>
+        <picker range="{{labs}}" range-key="name" value="{{labIndex}}" bindchange="handleLabChange">
+          <view class="form-picker">{{selectedLabText}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">备注</text>
+      <textarea class="form-textarea" placeholder="例如：需要高性能 GPU 服务器" value="{{form.remark}}" bindinput="handleRemarkInput" />
+    </view>
+
+    <button class="btn-primary submit-button" bindtap="submit" loading="{{submitting}}" disabled="{{submitting}}">提交申请</button>
+  </view>
+
+  <view wx:else class="empty-card">
+    <text>请先发布课程</text>
+    <view class="btn-row">
+      <button class="btn-primary" bindtap="openPublish">发布课程</button>
+    </view>
+  </view>
+</view>

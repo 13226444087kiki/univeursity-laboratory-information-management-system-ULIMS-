@@ -1,0 +1,52 @@
+<view class="page-shell without-tabbar">
+  <view class="hero-card">
+    <text class="hero-title">新建课程档案</text>
+  </view>
+
+  <view class="form-card">
+    <view class="form-item">
+      <text class="form-label">课程名称</text>
+      <input class="form-input" value="{{form.name}}" data-field="name" bindinput="handleInput" placeholder="例如：人工智能导论" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">课程编号</text>
+      <input class="form-input" value="{{form.courseCode}}" data-field="courseCode" bindinput="handleInput" placeholder="例如：AI-101" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">授课教师</text>
+      <picker range="{{teachers}}" range-key="name" value="{{teacherIndex}}" bindchange="handleTeacherChange">
+        <view class="form-picker">{{selectedTeacherText}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">所属学院</text>
+      <input class="form-input" value="{{form.department}}" data-field="department" bindinput="handleInput" placeholder="例如：计算机学院" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">所属专业</text>
+      <input class="form-input" value="{{form.major}}" data-field="major" bindinput="handleInput" placeholder="例如：人工智能" />
+    </view>
+
+    <view class="grid-two compact-grid">
+      <view class="form-item">
+        <text class="form-label">学分</text>
+        <input class="form-input" type="digit" value="{{form.credits}}" data-field="credits" bindinput="handleInput" placeholder="2" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">总课时</text>
+        <input class="form-input" type="number" value="{{form.totalHours}}" data-field="totalHours" bindinput="handleInput" placeholder="32" />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">课程简介</text>
+      <textarea class="form-textarea" value="{{form.description}}" data-field="description" bindinput="handleInput" placeholder="填写课程内容与实验要求" />
+    </view>
+
+    <button class="btn-primary submit-button" bindtap="submit" loading="{{submitting}}" disabled="{{submitting}}">保存</button>
+  </view>
+</view>

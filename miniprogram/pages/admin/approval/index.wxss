@@ -1,0 +1,7 @@
+.review-form {
+  margin-top: 24rpx;
+}
+
+.form-textarea {
+  min-height: 150rpx;
+}

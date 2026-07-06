@@ -1,0 +1,9 @@
+.record-alert {
+  margin-top: 18rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 18rpx;
+  background: #fff3f3;
+  color: #b73131;
+  font-size: 24rpx;
+  line-height: 1.6;
+}

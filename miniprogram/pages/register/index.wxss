@@ -1,0 +1,9 @@
+.register-page {
+  background:
+    radial-gradient(circle at top right, rgba(70, 144, 255, 0.22), transparent 34%),
+    linear-gradient(180deg, #f2f7ff 0%, #f7f9fc 100%);
+}
+
+.register-form {
+  margin-top: 28rpx;
+}

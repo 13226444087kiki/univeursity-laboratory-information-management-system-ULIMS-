@@ -1,0 +1,27 @@
+<view class="page-shell without-tabbar register-page">
+  <view class="hero-card">
+    <text class="hero-title">注册账号</text>
+  </view>
+
+  <view class="form-card register-form">
+    <view class="form-item">
+      <text class="form-label">注册账号</text>
+      <input class="form-input" value="{{form.username}}" data-field="username" bindinput="handleInput" placeholder="请输入账号" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">登录密码</text>
+      <input class="form-input" password value="{{form.password}}" data-field="password" bindinput="handleInput" placeholder="至少 6 位" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">确认密码</text>
+      <input class="form-input" password value="{{form.confirmPassword}}" data-field="confirmPassword" bindinput="handleInput" placeholder="请再次输入密码" />
+    </view>
+
+    <view class="btn-row">
+      <button class="btn-light" bindtap="backToLogin">返回</button>
+      <button class="btn-primary" bindtap="submit" loading="{{submitting}}" disabled="{{submitting}}">注册</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,79 @@
+.channel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20rpx;
+}
+
+.channel-card {
+  padding: 28rpx 24rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 14rpx 32rpx rgba(16, 49, 104, 0.06);
+  border: 2rpx solid transparent;
+}
+
+.channel-card.active {
+  border-color: #2a74d7;
+  background: linear-gradient(180deg, #f5f9ff 0%, #ffffff 100%);
+}
+
+.channel-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1f2a44;
+}
+
+.channel-intro {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #7c8ba3;
+  line-height: 1.6;
+}
+
+.compact-top {
+  margin-top: 30rpx;
+}
+
+.message-card.read {
+  opacity: 0.8;
+}
+
+.message-card.unread {
+  border: 1rpx solid rgba(56, 121, 223, 0.16);
+  box-shadow: 0 18rpx 40rpx rgba(33, 90, 180, 0.1);
+}
+
+.message-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 16rpx;
+}
+
+.message-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.message-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1e2d4d;
+}
+
+.unread-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #f04d4d;
+}
+
+.message-content {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #54657f;
+  line-height: 1.7;
+}

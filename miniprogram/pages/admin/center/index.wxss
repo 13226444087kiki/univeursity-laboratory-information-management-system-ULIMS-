@@ -1,0 +1,21 @@
+.stat-value {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #17325f;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #1f2a44;
+}
+
+.stat-intro {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #7788a1;
+  line-height: 1.6;
+}

@@ -1,0 +1,73 @@
+<view class="page-shell">
+  <view class="hero-card">
+    <text class="hero-title">消息中心</text>
+    <text class="hero-subtitle">汇总订阅提醒、审批结果、平台公告与系统维护通知。</text>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">消息通道</text>
+    <text class="section-meta">未读 {{unreadCount}} 条</text>
+  </view>
+  <view class="channel-grid">
+    <view
+      wx:for="{{channelTabs}}"
+      wx:key="key"
+      class="channel-card {{activeChannel === item.key ? 'active' : ''}}"
+      data-channel="{{item.key}}"
+      bindtap="changeChannel"
+    >
+      <text class="channel-title">{{item.label}}</text>
+      <text class="channel-intro">{{item.intro}}</text>
+    </view>
+  </view>
+
+  <view class="section-header compact-top">
+    <text class="section-title">阅读状态</text>
+    <text class="section-meta">支持手动标记已读</text>
+  </view>
+  <view class="capsule-row">
+    <view
+      wx:for="{{readTabs}}"
+      wx:key="key"
+      class="capsule {{activeReadState === item.key ? 'active' : ''}}"
+      data-read="{{item.key}}"
+      bindtap="changeReadState"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <block wx:if="{{list.length}}">
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="list-card message-card {{item.read ? 'read' : 'unread'}}"
+      data-id="{{item.id}}"
+      data-read="{{item.read}}"
+      data-target-path="{{item.targetPath}}"
+      bindtap="openMessage"
+    >
+      <view class="card-title-row">
+        <view class="message-main">
+          <view class="message-title-row">
+            <text class="message-title">{{item.title}}</text>
+            <text wx:if="{{!item.read}}" class="unread-dot"></text>
+          </view>
+          <text class="card-subtitle">{{item.createdAt}}</text>
+        </view>
+        <text class="capsule">{{activeChannel === 'subscribe' ? '订阅' : '系统'}}</text>
+      </view>
+      <text class="message-content">{{item.content}}</text>
+      <view class="card-line">
+        <text class="meta-text">{{item.read ? '已读消息' : '未读消息'}}</text>
+        <text class="link-text" wx:if="{{!item.read}}" catchtap="markAsRead" data-id="{{item.id}}">标记已读</text>
+        <text class="link-text" wx:elif="{{item.targetPath}}">{{item.actionText}}</text>
+        <text class="meta-text" wx:else>历史记录可回溯</text>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="empty-card">
+    当前筛选条件下暂无消息通知。
+  </view>
+</view>

@@ -1,0 +1,35 @@
+<view class="page-shell without-tabbar" wx:if="{{equipment}}">
+  <view class="hero-card">
+    <text class="hero-title">设备维修登记</text>
+    <text class="hero-subtitle">{{equipment.name}} · {{equipment.no}} · {{equipment.model}}</text>
+  </view>
+
+  <view class="form-card">
+    <view class="card-line">
+      <text>当前状态</text>
+      <text class="meta-text">{{equipment.statusText}}</text>
+    </view>
+    <view class="card-line">
+      <text>存放位置</text>
+      <text class="meta-text">{{equipment.location}}</text>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">维修原因</text>
+      <input class="form-input" value="{{maintenanceForm.reason}}" data-field="reason" bindinput="handleInput" placeholder="例如：无法开机 / 精度异常" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">故障描述</text>
+      <textarea class="form-textarea" value="{{maintenanceForm.description}}" data-field="description" bindinput="handleInput" placeholder="请描述故障现象、处理建议和注意事项" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">预计维修天数</text>
+      <input class="form-input" type="number" value="{{maintenanceForm.estimatedDays}}" data-field="estimatedDays" bindinput="handleInput" placeholder="例如：3" />
+    </view>
+
+    <view class="btn-row">
+      <button class="btn-light" bindtap="goBack">返回</button>
+      <button class="btn-primary" loading="{{processing}}" bindtap="handleSubmit">提交登记</button>
+    </view>
+  </view>
+</view>

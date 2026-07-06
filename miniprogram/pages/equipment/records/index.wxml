@@ -1,0 +1,46 @@
+<view class="page-shell without-tabbar">
+  <view class="section-header">
+    <text class="section-title">我的设备借用</text>
+    <text class="section-meta">超期记录醒目标记</text>
+  </view>
+
+  <view class="capsule-row">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="capsule {{activeTab === item.key ? 'active' : ''}}"
+      data-tab="{{item.key}}"
+      bindtap="changeTab"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <block wx:if="{{records.length}}">
+    <view wx:for="{{records}}" wx:key="id" class="list-card">
+      <view class="card-title-row">
+        <view>
+          <text class="card-title">{{item.equipmentName}}</text>
+          <text class="card-subtitle">{{item.equipmentNo}} · {{item.model}}</text>
+        </view>
+        <text class="status-tag {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+      <view class="card-line">
+        <text>借用周期</text>
+        <text class="meta-text">{{item.borrowWindow}}</text>
+      </view>
+      <view class="card-line">
+        <text>存放位置</text>
+        <text class="meta-text">{{item.location}}</text>
+      </view>
+      <view class="card-line">
+        <text>用途说明</text>
+        <text class="meta-text">{{item.purpose}}</text>
+      </view>
+      <view wx:if="{{item.status === 'overdue'}}" class="record-alert">
+        该设备已超期，请尽快前往扫码借还页完成归还。
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty-card">当前状态下暂无设备借用记录。</view>
+</view>

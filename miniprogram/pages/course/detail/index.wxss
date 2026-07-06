@@ -1,0 +1,16 @@
+.stat-value {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #17325f;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 10rpx;
+  color: #6d7d96;
+}
+
+.detail-actions {
+  margin-top: 24rpx;
+}

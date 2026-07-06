@@ -1,0 +1,98 @@
+.banner-swiper {
+  height: 236rpx;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.profile-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.avatar-badge {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.profile-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.message-pill {
+  min-width: 118rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 22rpx;
+  background: rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 22rpx;
+}
+
+.message-count {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.summary-card {
+  padding: 24rpx;
+}
+
+.summary-value {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #17325f;
+}
+
+.summary-label {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #1f2a44;
+}
+
+.summary-intro {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: #7c8ba3;
+  line-height: 1.5;
+}
+
+.banner-card {
+  padding: 30rpx;
+  height: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #fff6e8 0%, #ffffff 48%, #ebf4ff 100%);
+}
+
+.banner-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #193258;
+}
+
+.banner-subtitle {
+  display: block;
+  margin-top: 18rpx;
+  line-height: 1.7;
+  color: #667895;
+}

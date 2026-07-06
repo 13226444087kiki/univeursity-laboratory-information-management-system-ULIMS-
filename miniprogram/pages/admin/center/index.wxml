@@ -1,0 +1,29 @@
+<view class="page-shell without-tabbar">
+  <view class="hero-card">
+    <text class="hero-title">管理中心</text>
+    <text class="hero-subtitle">{{roleLabel}}工作台，覆盖审批、资源维护、用户治理与系统配置。</text>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">待办概览</text>
+    <text class="section-meta">实时刷新</text>
+  </view>
+  <view class="grid-two">
+    <view wx:for="{{summary}}" wx:key="label" class="stat-card">
+      <text class="stat-value">{{item.value}}</text>
+      <text class="stat-label">{{item.label}}</text>
+      <text class="stat-intro">{{item.intro}}</text>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">业务入口</text>
+    <text class="section-meta">{{entries.length}} 个模块</text>
+  </view>
+  <view class="grid-two">
+    <view wx:for="{{entries}}" wx:key="title" class="action-tile" data-path="{{item.path}}" bindtap="openPage">
+      <text class="action-title">{{item.title}}</text>
+      <text class="action-desc">{{item.desc}}</text>
+    </view>
+  </view>
+</view>
